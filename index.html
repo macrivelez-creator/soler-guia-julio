@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLER · Julio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Work+Sans:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#31a9e0;
+    --azul-medio:#74a1d5;
+    --lila:#9d90c4;
+    --malva:#bd71aa;
+    --rosa:#ce5398;
+    --fucsia:#e40080;
+    --ink:#2c2032;
+    --ink-soft:#5c5164;
+    --cream:#fdfaf6;
+    --card:#ffffff;
+    --line:#eee3ea;
+    --glow: linear-gradient(100deg, var(--azul), var(--azul-medio), var(--lila), var(--malva), var(--rosa), var(--fucsia));
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  h1,h2,h3,.disp{font-family:'Montserrat',sans-serif;}
+  .tagline{font-family:'Playfair Display', serif; font-style:italic;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:38px 20px 34px;
+    background:
+      radial-gradient(120% 140% at 15% -10%, rgba(49,169,224,.35), transparent 55%),
+      radial-gradient(120% 140% at 100% 0%, rgba(228,0,128,.30), transparent 60%),
+      #1c1420;
+    color:#fff;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:6px;
+    background:var(--glow);
+  }
+  .hero .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:#f4d9ea; opacity:.85; margin-bottom:10px; font-weight:600;
+  }
+  .hero h1{
+    font-size:30px; font-weight:900; letter-spacing:.01em; margin:0 0 6px;
+    background:var(--glow);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.tagline{ font-size:16px; color:#f1e6ec; margin:0 0 4px; opacity:.92;}
+  .hero .month{
+    margin-top:14px; display:inline-block; font-family:'Montserrat',sans-serif;
+    font-weight:800; font-size:13px; letter-spacing:.05em;
+    padding:7px 16px; border-radius:30px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25);
+  }
+
+  /* ---------- NAV ---------- */
+  .tabbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; gap:6px; overflow-x:auto;
+    padding:10px 10px; background:rgba(253,250,246,.94); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    -webkit-overflow-scrolling:touch;
+  }
+  .tabbar::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto; cursor:pointer; user-select:none;
+    font-family:'Montserrat',sans-serif; font-weight:700; font-size:12.5px;
+    padding:9px 14px; border-radius:20px; white-space:nowrap;
+    color:var(--ink-soft); background:#fff; border:1px solid var(--line);
+    transition:all .2s ease;
+  }
+  .tab.active{
+    color:#fff; border-color:transparent;
+    background:var(--glow);
+    box-shadow:0 4px 14px rgba(228,0,128,.25);
+  }
+
+  .wrap{ max-width:760px; margin:0 auto; padding:18px 16px 10px; }
+  .panel{ display:none; animation:fade .25s ease; }
+  .panel.active{ display:block; }
+  @keyframes fade{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
+
+  .section-title{
+    display:flex; align-items:center; gap:10px;
+    font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--fucsia); margin:26px 0 10px;
+  }
+  .section-title:first-child{margin-top:4px;}
+  .section-title .bar{width:22px; height:3px; border-radius:3px; background:var(--glow);}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px; margin-bottom:12px; box-shadow:0 1px 3px rgba(44,32,50,.04);
+  }
+  .card h3{margin:0 0 6px; font-size:15px; font-weight:800; color:var(--ink);}
+  .card p{margin:0; font-size:13.5px; line-height:1.55; color:var(--ink-soft);}
+  .card ul{margin:6px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+  .pill{
+    font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:20px;
+    background:#f7eef4; color:var(--fucsia); border:1px solid #f3d9e8;
+  }
+
+  /* stat grid */
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px;}
+  .stat{
+    border-radius:14px; padding:14px; color:#fff; text-align:center;
+    background:var(--glow);
+  }
+  .stat b{display:block; font-size:22px; font-family:'Montserrat',sans-serif; font-weight:900;}
+  .stat span{font-size:11px; opacity:.9;}
+
+  /* accordion */
+  .acc{border:1px solid var(--line); border-radius:14px; margin-bottom:10px; overflow:hidden; background:#fff;}
+  .acc-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:14px 16px; cursor:pointer; font-weight:800; font-size:14px;
+    font-family:'Montserrat',sans-serif;
+  }
+  .acc-head .ico{font-size:18px;}
+  .acc-head .chev{transition:transform .25s ease; color:var(--malva); font-size:13px;}
+  .acc.open .chev{transform:rotate(180deg);}
+  .acc-body{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
+  .acc.open .acc-body{ max-height:900px; }
+  .acc-body-in{ padding:0 16px 16px; font-size:13.5px; line-height:1.6; color:var(--ink-soft); }
+  .acc-body-in ul{margin:4px 0 0; padding-left:18px;}
+  .acc-left{display:flex; align-items:center; gap:10px;}
+
+  /* subtabs */
+  .subtabs{display:flex; gap:8px; margin-bottom:14px;}
+  .subtab{
+    flex:1; text-align:center; padding:9px; border-radius:12px; font-weight:700;
+    font-size:12.5px; font-family:'Montserrat',sans-serif; cursor:pointer;
+    background:#f7eef4; color:var(--rosa); border:1px solid #f3d9e8;
+  }
+  .subtab.active{ background:var(--glow); color:#fff; border-color:transparent; }
+  .subpanel{display:none;}
+  .subpanel.active{display:block;}
+
+  /* search */
+  .search-wrap{ position:relative; margin-bottom:14px; }
+  .search-wrap input{
+    width:100%; padding:13px 14px 13px 40px; border-radius:14px; border:1.5px solid var(--line);
+    font-size:14px; font-family:'Work Sans',sans-serif; background:#fff; outline:none;
+  }
+  .search-wrap input:focus{border-color:var(--rosa);}
+  .search-wrap::before{
+    content:"🔍"; position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:14px;
+  }
+  .result-card{
+    border-radius:16px; padding:16px; margin-bottom:14px; color:#fff; background:var(--glow);
+  }
+  .result-card .rname{font-family:'Montserrat',sans-serif; font-weight:900; font-size:16px; margin-bottom:2px;}
+  .result-card .rmeta{font-size:12px; opacity:.9; margin-bottom:12px;}
+  .rgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .rgrid div{background:rgba(255,255,255,.15); border-radius:10px; padding:9px 10px;}
+  .rgrid div b{display:block; font-size:14.5px; font-family:'Montserrat',sans-serif;}
+  .rgrid div span{font-size:10.5px; opacity:.85; text-transform:uppercase; letter-spacing:.03em;}
+  .robs{margin-top:10px; font-size:12px; background:rgba(255,255,255,.15); border-radius:10px; padding:8px 10px;}
+  .no-result{font-size:13px; color:var(--ink-soft); text-align:center; padding:14px;}
+
+  .comm-table{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px;}
+  .comm-table th{
+    background:#faf2f7; color:var(--fucsia); text-align:left; padding:8px 8px;
+    font-family:'Montserrat',sans-serif; font-weight:800; font-size:11px; text-transform:uppercase;
+  }
+  .comm-table td{ padding:8px 8px; border-top:1px solid var(--line); color:var(--ink-soft);}
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+
+  .note{
+    display:flex; gap:10px; align-items:flex-start;
+    background:#fff6ee; border:1px solid #ffe3c2; border-radius:14px; padding:12px 14px;
+    font-size:13px; color:#7a4a12; margin-bottom:12px; line-height:1.5;
+  }
+  .note.pink{background:#fdeef6; border-color:#f6cfe6; color:#8a1d5c;}
+  .note b{color:inherit;}
+
+  footer{
+    text-align:center; padding:26px 20px 10px; font-size:11.5px; color:var(--ink-soft);
+  }
+  footer .bar{height:3px; width:60px; margin:0 auto 12px; border-radius:3px; background:var(--glow);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">✦ Empresarias en Mayúscula · SOLER</div>
+  <h1>Tu guía SOLER</h1>
+  <p class="tagline">"La luz que transforma tu piel."</p>
+  <div class="month">📅 JULIO 2026</div>
+</div>
+
+<div class="tabbar" id="tabbar">
+  <div class="tab active" data-tab="resumen">📌 Resumen</div>
+  <div class="tab" data-tab="cuota">💰 Tu Cuota</div>
+  <div class="tab" data-tab="beneficios">🎁 Beneficios</div>
+  <div class="tab" data-tab="horarios">⏰ Horarios</div>
+  <div class="tab" data-tab="reglas">📋 Reglas Clave</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== RESUMEN ===================== -->
+  <div class="panel active" id="panel-resumen">
+
+    <div class="section-title"><span class="bar"></span>Días laborales de julio</div>
+    <div class="stat-grid">
+      <div class="stat"><b>26</b><span>Sedes / Coordinadoras</span></div>
+      <div class="stat"><b>27</b><span>Asesoras</span></div>
+      <div class="stat"><b>25</b><span>Call Center</span></div>
+      <div class="stat"><b>25</b><span>Cosmetólogas</span></div>
+    </div>
+    <div class="note">🎉 <div><b>Festivos de julio:</b> viernes 17 y lunes 20.</div></div>
+
+    <div class="section-title"><span class="bar"></span>Lo nuevo este mes</div>
+    <div class="card">
+      <h3>🔁 Reactivaciones</h3>
+      <ul>
+        <li>Paquetes: hasta 6 sesiones, con un límite de 45 días.</li>
+        <li>Mensualidades o trimestres: hasta 15 sesiones.</li>
+        <li>Si la clienta quiere recuperar más sesiones, se hace con una nueva compra.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎵 Ambiente en sede</h3>
+      <p>Solo música instrumental o la carpeta oficial de SOLER. Nada distinto.</p>
+    </div>
+    <div class="card">
+      <h3>🌟 Cliente Gold</h3>
+      <p>Regalo del mes: <b>exfoliante Fantiluna</b>.</p>
+    </div>
+
+    <div class="section-title"><span class="bar"></span>Lo que esperamos de cada una: RESULTADOS</div>
+    <p style="font-size:13.5px; color:var(--ink-soft); margin:-4px 0 12px;">No se trata solo de cumplir el horario, sino de cumplir cuotas y objetivos. Estos son los focos por área este mes:</p>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">📞</span> Call Center</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>120 llamadas diarias</li>
+          <li>5 clientes recuperados al día (120 al mes)</li>
+          <li>100% de cumplimiento de cuota</li>
+          <li>Meta de ingreso: mínimo $3.000.000/mes</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">💆‍♀️</span> Cosmetólogas</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>4 procedimientos diarios (92 al mes en 23 días)</li>
+          <li>3 clientes recuperados al día (69 al mes)</li>
+          <li>100% de cumplimiento en dinero y procedimientos</li>
+          <li>Meta de ingreso: mínimo $4.000.000/mes</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">💄</span> Asesoras</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>25% de efectividad</li>
+          <li>$350.000 de Drop Size</li>
+          <li>Mix 60% en servicios</li>
+          <li>100% de cumplimiento de cuota</li>
+          <li>3 clientes recuperados al día (78 al mes)</li>
+          <li>Meta de ingreso: mínimo $4.000.000/mes</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="note pink">✨ <div>En ninguna sede pueden existir quejas o reclamos por servicio.</div></div>
+
+    <div class="section-title"><span class="bar"></span>Presentación personal</div>
+    <div class="card">
+      <ul>
+        <li>Sin piercing en el rostro durante la jornada</li>
+        <li>Uñas claras — en cosmetólogas, cortas</li>
+        <li>Maquillaje sobrio</li>
+        <li>Cabello bien recogido</li>
+        <li>Solo busos SOLER</li>
+        <li>Buena higiene (aliento y axilas)</li>
+        <li>Todas bronceadas 🌞</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== CUOTA ===================== -->
+  <div class="panel" id="panel-cuota">
+
+    <div class="section-title"><span class="bar"></span>Busca tu cuota de julio</div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Escribe tu nombre...">
+    </div>
+    <div id="searchResults"></div>
+
+    <div class="section-title"><span class="bar"></span>Tabla de comisiones por cargo</div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">💄</span> Asesoras (puntos de venta)</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>100% de cuota → <b>2%</b> de comisión</li>
+          <li>95% de cuota → <b>1%</b> de comisión</li>
+          <li>90% de cuota → <b>0.5%</b> de comisión</li>
+          <li>Auxilio express: cumpliendo 100% de cuota o sin ausentismos/indisciplina</li>
+          <li>$5.000 por reactivación de Microperforado / $10.000 por Microperforado nuevo</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">📞</span> Asesoras Call Center</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>100% de cuota → <b>3%</b> de comisión</li>
+          <li>95% de cuota → <b>2%</b> de comisión</li>
+          <li>90% de cuota → <b>1%</b> de comisión</li>
+          <li>Auxilio express: cumpliendo 100% de cuota o sin ausentismos/indisciplina</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">💆‍♀️</span> Cosmetólogas</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>100% de cuota → <b>2%</b> de comisión</li>
+          <li>95% de cuota → <b>1%</b> de comisión</li>
+          <li>90% de cuota → <b>0.5%</b> de comisión</li>
+          <li>$10.000 por procedimiento (Hydrafaciales y Masajes), cumpliendo el objetivo del periodo</li>
+          <li>$5.000 reactivación Microperforado / $10.000 Microperforado nuevo</li>
+          <li><b>Mínimo 88 procedimientos</b> en el mes para garantizar todos los procedimientos</li>
+          <li>También se garantizan cumpliendo cuota de ventas o recuperación real de clientas</li>
+        </ul>
+        <div class="table-scroll">
+        <table class="comm-table">
+          <tr><th>Objetivo</th><th>Diarios (prom.)</th><th>Mínimo mes</th></tr>
+          <tr><td>Masajes Divine Detox</td><td>1,3</td><td rowspan="3" style="text-align:center; font-weight:800; color:var(--fucsia);">88</td></tr>
+          <tr><td>Otros masajes</td><td>1,6</td></tr>
+          <tr><td>Hydrafaciales</td><td>0,8</td></tr>
+        </table>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">👑</span> Coordinadoras (adicional a lo generado como asesora)</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>$150.000/mes por cumplimiento de 90 procedimientos de sus cosmetólogas</li>
+          <li>$150.000 por cumplimiento de su compañera en ventas y procedimientos</li>
+          <li>Requisito: haber cumplido su propia cuota al 100%</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">🎓</span> Capacitadora Medellín</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>100% cuota de sus asesoras → 0.4%</li>
+          <li>95% cuota de sus asesoras → 0.3%</li>
+          <li>90% cuota de sus asesoras → 0.2%</li>
+          <li>0.1% garantizado sobre ventas de sus asesoras (transporte)</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">🚀</span> Personal de impulso</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <ul>
+          <li>$5.000 por cliente nuevo, sin techo, cumpliendo el objetivo mínimo de la sede/ciudad</li>
+          <li>$5.000 reactivación Microperforado / $10.000 Microperforado nuevo</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="note pink">💡 <b>Personal nuevo (1er mes completo)</b> — comisión garantizada: Call Center 3%, Asesoras 2%, Cosmetólogas $10.000 x procedimiento. Se retira si hay indisciplina, mal servicio o ausentismo.</div>
+  </div>
+
+  <!-- ===================== BENEFICIOS ===================== -->
+  <div class="panel" id="panel-beneficios">
+    <div class="subtabs">
+      <div class="subtab active" data-sub="soler">SOLER</div>
+      <div class="subtab" data-sub="beauty">Beauty · Manicuristas</div>
+    </div>
+
+    <!-- SOLER -->
+    <div class="subpanel active" id="sub-soler">
+      <div class="note pink">✨ Estos beneficios aplican para quienes cumplieron el mes anterior sus objetivos y van cumpliendo en el mes actual (salvo donde se indique lo contrario).</div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">💵</span> Préstamos</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Sin intereses; si queda saldo, se abona con la prima</li>
+          <li>Mínimo 6 meses en la empresa</li>
+          <li>No tener otro préstamo vigente</li>
+          <li>Haber cumplido el mes anterior y estar cumpliendo el 100% en el actual</li>
+          <li>Sin ausentismo en el mes anterior y/o actual</li>
+          <li>No se otorgan en enero ni febrero</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">💻</span> Computador</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in">
+          <p>SOLER regala el 30% del valor del equipo; el 70% restante se paga como préstamo a 12 cuotas (con respaldo de liquidación).</p>
+          <ul>
+            <li>100% de cumplimiento en los últimos 2 meses</li>
+            <li>12 meses de antigüedad</li>
+            <li>Compra a nombre de SCJYM</li>
+            <li>El obsequio queda como préstamo vigente a 18 meses; pasado ese periodo se elimina</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🛋️</span> Electrodomésticos y mobiliario</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Préstamo sin interés a 12 meses</li>
+          <li>Hasta el monto de tu liquidación + 40% adicional</li>
+          <li>SOLER regala el 20% de la compra (préstamo vigente a 18 meses)</li>
+          <li>Factura a nombre de Sagrados Corazones SAS · NIT 901803133-6, + fotos</li>
+          <li>Para tu hogar — no para reventa</li>
+          <li>Mínimo 6 meses en la compañía</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🏍️</span> Adquisición de moto</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Préstamo hasta $1.000.000 sin intereses (se deduce de prima)</li>
+          <li>Obsequio del valor del devengado promedio de los últimos 3 meses</li>
+          <li>Mínimo 18 meses en la compañía</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">📈</span> Antigüedad</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>2° año: 20% del salario base</li>
+          <li>3° año: 30% del salario base</li>
+          <li>4° año: 40% del salario base</li>
+          <li>5° año en adelante: 50% del salario base</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">👶</span> Hijos</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Bono de $100.000 (cine, parque, zoológico) redimible en abril, agosto y diciembre</li>
+          <li>Un bono por empleado</li>
+          <li>Mínimo 1 año de antigüedad</li>
+          <li>Se debe presentar foto y factura de la actividad</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🦷</span> Odontología</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><p>Aplica en Medellín desde el 1er día. SOLER regala el 25% del tratamiento y financia otro 25% a 6 meses sin intereses.</p></div></div>
+      </div>
+
+      <div class="section-title"><span class="bar"></span>Beneficios para todas</div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🎊</span> Fechas especiales</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Día de la mujer — 8 de marzo</li>
+          <li>Día de la madre — 14 de mayo</li>
+          <li>Día del padre — 18 de junio</li>
+          <li>Día de la cosmetóloga — 17 de mayo</li>
+          <li>Día del amor y la amistad — 16 de septiembre</li>
+          <li>Celebración fin de año</li>
+          <li>Aniversario institucional — agosto</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🛍️</span> Descuentos en productos</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>50%: Academie, Bronz Express, Bronceadores y Restored</li>
+          <li>25%: Vestidos de baño, kit brasilero, artículos varios, Nipskin, Evian y Fantiluna</li>
+          <li>Se difiere hasta 6 cuotas (máx. 1 producto por referencia, sin superar el soporte de liquidación)</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">✨</span> Descuentos en servicios</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Bronceo y Colágeno: gratis</li>
+          <li>Hydrafacial, Bronce Brasilero y Masajes: 50% para ti y familiares de 1er grado / esposo(a)</li>
+          <li>Aplica desde el primer día de contrato</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">📦</span> Mudanza</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><p>Un día de mudanza remunerado, previo acuerdo con tu jefe directo.</p></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🏋️‍♀️</span> Gimnasio</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><p>Plan de 3 meses renovables para el empleado.</p></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🎂</span> Cumpleaños</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Servicios gratis durante tu mes de cumpleaños</li>
+          <li>Administrativos: medio día libre · Personal de sede: turno de la mañana</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">📚</span> Capacitaciones</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><p>Capacitación mensual virtual según cronograma de necesidades.</p></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🎉</span> Integraciones</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Sede que cumple presupuesto 3 meses seguidos recibe un bono de $300.000</li>
+          <li>Soporte fotográfico y factura a nombre de SCJYM</li>
+          <li>Planes sanos: comida, cine, bolos, SPA</li>
+          <li>Debe asistir todo el personal de la sede</li>
+          <li>Redimir al mes siguiente al cumplimiento</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🕊️</span> El Alma</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>SOLER cubre 50% del retiro espiritual; el otro 50% vía préstamo</li>
+          <li>Permiso remunerado</li>
+          <li>Se reduce la cuota (sede y asesora) durante los 3 días del retiro</li>
+          <li>Aplica al finalizar tu periodo de prueba</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🎓</span> Estudio</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Bono del 15% del valor de la matrícula</li>
+          <li>100% de cumplimiento en los últimos 2 meses</li>
+          <li>Mínimo 6 meses en la compañía</li>
+          <li>Presentar liquidación y constancia de pago</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">👨‍👩‍👧</span> Familia</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>2 días remunerados al año (uno por semestre)</li>
+          <li>Solicitar con 15 días de anticipación, sujeto a disponibilidad</li>
+          <li>1er semestre: primera semana de abril</li>
+          <li>2do semestre: primera semana de noviembre</li>
+        </ul></div></div>
+      </div>
+
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">💞</span> Social</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Bienvenida a SOLER (grupo completo)</li>
+          <li>Cumpleaños grupo completo</li>
+          <li>Reconocimiento trimestral a las mejores</li>
+          <li>Reconocimiento por antigüedad en grupo completo</li>
+        </ul></div></div>
+      </div>
+    </div>
+
+    <!-- BEAUTY -->
+    <div class="subpanel" id="sub-beauty">
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">💅</span> Productos y servicios</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Hydrafacial y masajes: 50% para ti y familiares de 1er grado / esposo(a)</li>
+          <li>Descuentos: Academie 50% · Bronceadores 40% · Bronz Express 30% · Soler 30% · Restored 40% · Nipskin 20% · Vestidos de baño 20%</li>
+          <li>Pedidos del 1 al 5 (se descuenta el 15) o del 15 al 20 (se descuenta el 30)</li>
+          <li>El monto no puede superar el 20% del promedio de ingresos de los últimos 3 meses</li>
+          <li>Aplica después de 2 meses</li>
+        </ul></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">📈</span> Estabilidad</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>2° año: 20% del ingreso promedio mensual del último año</li>
+          <li>3° año: 30%</li>
+          <li>4° año: 40%</li>
+          <li>5° año en adelante: 50%</li>
+        </ul></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🎊</span> Fechas especiales</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Día de la mujer — 8 de marzo</li>
+          <li>Día de la madre — 14 de mayo</li>
+          <li>Día de la manicurista — 9 de octubre</li>
+          <li>Día del amor y la amistad — 16 de septiembre</li>
+          <li>Cena de fin de año — primera semana de diciembre</li>
+          <li>Aniversario institucional — agosto</li>
+        </ul></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">✨</span> Servicios gratis</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><p>Bronceo y colágeno sin costo.</p></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🏋️‍♀️</span> Gimnasio</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><p>Plan de 3 meses renovables para ti y un beneficiario de tu familia.</p></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🎉</span> Integración</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Bono de $300.000 al cumplir presupuesto 3 meses seguidos</li>
+          <li>Soporte fotográfico y factura</li>
+          <li>Planes sanos, con toda la sede</li>
+        </ul></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🕊️</span> El Alma</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><p>Consejería espiritual, psicológica y personal. Solicitud a Gestión Humana. Aplica con 2 meses de antigüedad.</p></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🧘‍♀️</span> Retiro espiritual</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>SOLER cubre el 50% del retiro</li>
+          <li>Permiso remunerado</li>
+          <li>Se reduce la cuota durante los 3 días</li>
+          <li>Aplica después de 2 meses en la compañía</li>
+        </ul></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">👶</span> Hijos</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Bono de $100.000, redimible en abril, agosto y diciembre</li>
+          <li>Un bono por manicurista</li>
+          <li>Mínimo 1 año prestando servicios · antigüedad de 6 meses</li>
+        </ul></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">🎓</span> Estudio</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Bono del 15% de la matrícula</li>
+          <li>100% de cumplimiento en los últimos 2 meses</li>
+          <li>Mínimo 6 meses en la compañía</li>
+        </ul></div></div>
+      </div>
+      <div class="acc" data-acc>
+        <div class="acc-head"><div class="acc-left"><span class="ico">💞</span> Social</div><span class="chev">▾</span></div>
+        <div class="acc-body"><div class="acc-body-in"><ul>
+          <li>Bienvenida a SOLER</li>
+          <li>Cumpleaños grupo Beauty</li>
+          <li>Reconocimiento a las mejores</li>
+          <li>Reconocimiento trimestral por antigüedad</li>
+        </ul></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HORARIOS ===================== -->
+  <div class="panel" id="panel-horarios">
+    <div class="note">⏱️ Jornada máxima legal: 44 horas/semana (Ley 2101 de 2021). Máximo autorizado en este cronograma: 42h semanales + 12h extra. Cualquier hora extra adicional requiere autorización de gerencia por correo.</div>
+
+    <div class="section-title"><span class="bar"></span>Horarios de julio</div>
+    <div class="table-scroll">
+    <table class="comm-table">
+      <tr><th>Cargo</th><th>Sedes</th><th>L–V</th><th>Sábado</th></tr>
+      <tr><td>Asesoras (L,M,M)</td><td>Pob/Env/Chico/Rosales</td><td>10:00am–7:30pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Asesoras (J,V)</td><td>Pob/Env/Chico/Rosales</td><td>7:00am–7:30pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Asesoras N1</td><td>Laureles/Sta. Bárbara</td><td>7:00am–3:30pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Asesoras N2</td><td>Laureles/Sta. Bárbara</td><td>10:45am–7:30pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Asesora (L,M,M)</td><td>Del Este</td><td>7:00am–7:30pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Cosmetólogas (L,M,M)</td><td>Pob/Env/Chico/Rosales</td><td>7:00am–6:00pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Cosmetólogas (J,V)</td><td>Pob/Env/Chico/Rosales</td><td>10:00am–7:00pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Cosmetólogas</td><td>Del Este</td><td>10:00am–7:00pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Cosmetólogas</td><td>Laureles/Sta. Bárbara</td><td>10:00am–7:00pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Call — Apertura</td><td>Call Center</td><td>7:00am–3:30pm</td><td>8:00am–12:00pm</td></tr>
+      <tr><td>Call — Intermedio</td><td>Call Center</td><td>9:00am–6:00pm</td><td>10:00am–2:00pm</td></tr>
+      <tr><td>Call — Cierre</td><td>Call Center</td><td>11:30am–7:30pm</td><td>12:00pm–4:00pm</td></tr>
+      <tr><td>Soler Digital</td><td>Call Center</td><td>9:30am–6:00pm</td><td>8:00am–12:00pm</td></tr>
+      <tr><td>Impulso</td><td>Medellín</td><td>9:00am–5:00pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Impulso + Beauty</td><td>Sta. Bárbara</td><td>8:00am–4:45pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Impulso</td><td>Chico/Rosales</td><td>9:00am–5:00pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Capacitadora</td><td>Medellín</td><td>8:30am–6:30pm</td><td>No labora</td></tr>
+      <tr><td>Personal de apoyo</td><td>Medellín/Bogotá</td><td>10:15am–7:00pm</td><td>8:00am–4:00pm</td></tr>
+      <tr><td>Administración</td><td>Admon</td><td>7:00am–5:00pm</td><td>No labora</td></tr>
+    </table>
+    </div>
+    <p style="font-size:11.5px; color:var(--ink-soft); margin-top:8px;">Almuerzo: 1h en la mayoría de cargos · 1h15 en asesoras/cosmetólogas/impulso.</p>
+
+    <div class="section-title"><span class="bar"></span>Control biométrico</div>
+    <div class="card">
+      <p>El registro de huella al inicio y final de la jornada es el mecanismo oficial de control de asistencia en SOLER. La ausencia de marcación debe aclararse el mismo día con tu jefe inmediato. Cualquier inconsistencia en tu reporte debe informarse por escrito a <b>gerencia@yosoysoler.com</b> dentro de los 3 días hábiles siguientes.</p>
+    </div>
+
+    <div class="section-title"><span class="bar"></span>Horas extra y festivos</div>
+    <div class="card">
+      <p>Las horas extra y los recargos festivos se pagan mes vencido, el día 30. Cualquier hora extra fuera de lo autorizado en este documento requiere aprobación previa de gerencia por correo.</p>
+    </div>
+
+    <div class="section-title"><span class="bar"></span>Vacaciones</div>
+    <div class="note pink">🌴 Periodos autorizados: <b>15 de junio – 15 de julio</b> y <b>15 de diciembre – 15 de enero</b>. 15 días al año (se pueden dividir). No pueden coincidir dos personas de la misma sede en el mismo periodo. Coordina con <b>gestionhumana@yosoysoler.com</b> — se prioriza a quien avisa con anticipación.</div>
+  </div>
+
+  <!-- ===================== REGLAS ===================== -->
+  <div class="panel" id="panel-reglas">
+
+    <div class="section-title"><span class="bar"></span>Lo esencial del día a día</div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">✉️</span> Requerimientos</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <p>Cualquier requerimiento personal de un empleado se hace por correo a <b>gerencia@yosoysoler.com</b>. Los requerimientos de clientas se hacen por el software.</p>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">⚠️</span> Ausentismos</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><p>Quien tenga ausentismo no accede a ningún apoyo o beneficio SOLER. Aplica para todos: comerciales, apoyo, coordinadoras y administrativas.</p></div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">📦</span> Inventarios y efectivo</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><ul>
+        <li>Todas las que laboran en la sede responden por los descuadres</li>
+        <li>Nada de manual en Hydras y masajes</li>
+        <li>Revisión de inventario de producto: los días 10 · Insumos de servicio: los días 20</li>
+        <li>Faltantes se descuentan de la siguiente nómina</li>
+        <li>Al retirarse, se debe hacer inventario de salida (si no, lo hace la empresa y descuenta de la liquidación)</li>
+        <li>Mercancía de clientas: máximo 8 días guardada en sede; la del Call, máximo 1 mes</li>
+      </ul></div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">💧</span> Insumos Hydrafacial</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><ul>
+        <li>Cada tarro (Beta, Antiox, Activ) rinde para 20 clientas — deben gastarse parejos</li>
+        <li>Glysal rinde para 5 clientas</li>
+        <li>20 puntas por tarro; falta de una punta = $440.000 a cargo de quien la use sin registrar</li>
+        <li>La clienta debe poner la huella antes del procedimiento para descontar insumos del sistema</li>
+      </ul></div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">💳</span> Descuentos y TMAX</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><ul>
+        <li>Todo descuento extra debe reportarse el mismo día en el grupo de Solicitudes Varias</li>
+        <li>El uso manual del TMAX requiere autorización escrita — usarlo sin autorización es falta MUY GRAVE</li>
+        <li>Nunca usar TMAX en Happy Hour</li>
+        <li>Auditoría semanal (lunes) de manipulación manual</li>
+      </ul></div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">📊</span> Efectividad y Drop Size</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <p><b>Efectividad</b> = clientas que compraron / clientas atendidas × 100.<br>Ejemplo: atiendes 10, venden a 3 → 30% de efectividad.</p>
+        <p><b>Drop Size</b> = ventas totales / número de pedidos.<br>Ejemplo: $2.000.000 en 10 pedidos → Drop Size $200.000.</p>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">👑</span> Los clientes son de SOLER</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><p>No son del Call, la web, Digital o de una asesora en particular: son de SOLER, y de quien los atiende y cierra la venta. Se atiende por turnos.</p></div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">🎂</span> Cumpleaños de clientas</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><p>Regalo de 2 sesiones de colágeno. Clientas Gold reciben además un obsequio de cumpleaños.</p></div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">🌟</span> Embajadoras</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in">
+        <p>Solo las activa Macry — no se pasan por TMAX sin su autorización.</p>
+        <p><b>Beneficios:</b> sesiones ilimitadas de Luz Azul y Roja (bronceado y colágeno), 5 Divine Detox, 10% adicional en sede, aerógrafo.</p>
+        <p><b>Compromiso:</b> generar contenido en redes sobre estilo de vida saludable, etiquetando a @yosoysoler.</p>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">📱</span> Teléfono y pagos</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><ul>
+        <li>No se usa el teléfono personal en el lugar de trabajo</li>
+        <li>No se reciben pagos por Nequi</li>
+        <li>Transferencias entre semana: corroborar por escrito · Fin de semana/festivos: solo Wompi</li>
+        <li>No se despacha mercancía sin verificar el pago</li>
+      </ul></div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">🚪</span> En caso de renuncia</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><p>Para que se reconozcan apoyos y comisiones pendientes, se debe cumplir un preaviso de 15 días y entregar inventarios directamente a gerencia.</p></div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <div class="acc-head"><div class="acc-left"><span class="ico">🤝</span> Ambiente laboral</div><span class="chev">▾</span></div>
+      <div class="acc-body"><div class="acc-body-in"><p>Depende de todas nosotras, no de la empresa. Hablemos las cosas, no dejemos que se acumulen. Cualquier inconformidad, comunícala directamente a gerencia — 24 horas para resolver.</p></div></div>
+    </div>
+
+    <div class="section-title"><span class="bar"></span>Contactos clave</div>
+    <div class="card">
+      <div class="pill-row">
+        <span class="pill">✉️ gerencia@yosoysoler.com</span>
+        <span class="pill">✉️ gestionhumana@yosoysoler.com</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="bar"></div>
+  SOLER · Dirección Administrativa · Julio 2026
+</footer>
+
+<script>
+  // ---- Tabs principales ----
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t=>{
+    t.addEventListener('click', ()=>{
+      tabs.forEach(x=>x.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById('panel-'+t.dataset.tab).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  // ---- Subtabs beneficios ----
+  const subtabs = document.querySelectorAll('.subtab');
+  subtabs.forEach(s=>{
+    s.addEventListener('click', ()=>{
+      subtabs.forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.subpanel').forEach(p=>p.classList.remove('active'));
+      s.classList.add('active');
+      document.getElementById('sub-'+s.dataset.sub).classList.add('active');
+    });
+  });
+
+  // ---- Acordeones ----
+  document.querySelectorAll('[data-acc]').forEach(acc=>{
+    acc.querySelector('.acc-head').addEventListener('click', ()=>{
+      acc.classList.toggle('open');
+    });
+  });
+
+  // ---- Buscador de cuotas ----
+  const quotaData = [
+    {name:"Jenifer Ramirez Oquendo", sede:"Call Center", cargo:"Asesora", cuota:"25.000.000", dias:"25", diaria:"1.000.000", obs:"2 nuevas se requieren en el equipo"},
+    {name:"Paula Andrea Castaño Arango", sede:"Call Center", cargo:"Asesora", cuota:"25.000.000", dias:"25", diaria:"1.000.000", obs:""},
+    {name:"Nicoll Johana Ahumada Borja", sede:"Call Center", cargo:"Asesora", cuota:"45.000.000", dias:"25", diaria:"1.800.000", obs:""},
+    {name:"Sharlot Dayana Marulanda", sede:"Del Este", cargo:"Coordinadora", cuota:"50.000.000", dias:"26", diaria:"1.923.077", obs:"Sin novedad"},
+    {name:"Eliana Maria Guzman Cañas", sede:"Del Este", cargo:"Cosmetóloga", cuota:"5.000.000", dias:"23", diaria:"217.391", obs:""},
+    {name:"Leidy Natalia Sanchez Medina", sede:"Envigado", cargo:"Coordinadora", cuota:"40.000.000", dias:"26", diaria:"1.538.462", obs:"Sin novedad"},
+    {name:"Shirly Cristina Vhaos Zapata", sede:"Envigado", cargo:"Cosmetóloga", cuota:"15.000.000", dias:"23", diaria:"652.174", obs:""},
+    {name:"Maria Jose Herrera", sede:"Laureles", cargo:"Asesora", cuota:"25.000.000", dias:"26", diaria:"961.538", obs:"Sin novedad"},
+    {name:"Maria Camila Calderon Rojas", sede:"Laureles", cargo:"Asesora", cuota:"30.000.000", dias:"26", diaria:"1.153.846", obs:""},
+    {name:"Daniela Sanchez Ortiz", sede:"Laureles", cargo:"Cosmetóloga", cuota:"15.000.000", dias:"23", diaria:"652.174", obs:""},
+    {name:"Carolina Florez Rendon", sede:"Poblado", cargo:"Coordinadora", cuota:"45.000.000", dias:"26", diaria:"1.730.769", obs:"Sin novedad"},
+    {name:"Liliana Patricia Cuervo B", sede:"Poblado", cargo:"Cosmetóloga", cuota:"15.000.000", dias:"23", diaria:"652.174", obs:""},
+    {name:"Dina Bequer", sede:"Rosales", cargo:"Coordinadora", cuota:"60.000.000", dias:"26", diaria:"2.307.692", obs:"Sin novedad"},
+    {name:"Erika Julieth Hernandez C", sede:"Rosales", cargo:"Cosmetóloga", cuota:"15.000.000", dias:"23", diaria:"652.174", obs:""},
+    {name:"Sonia Maribel Pava Bedoya", sede:"Chico", cargo:"Coordinadora", cuota:"60.000.000", dias:"21", diaria:"2.857.143", obs:"Sonia ingresa el 4 de julio"},
+    {name:"Estefany Sofia Soto Reyes", sede:"Chico", cargo:"Cosmetóloga", cuota:"15.000.000", dias:"25", diaria:"600.000", obs:""},
+    {name:"Maria Daniela Naranjo Cardenas", sede:"Santa Barbara", cargo:"Asesora", cuota:"10.000.000", dias:"8", diaria:"1.250.000", obs:""},
+    {name:"Katherin Martinez", sede:"Santa Barbara", cargo:"Asesora", cuota:"15.000.000", dias:"20", diaria:"750.000", obs:""},
+    {name:"Yeraldine Acero Cortes", sede:"Santa Barbara", cargo:"Asesora", cuota:"30.000.000", dias:"25", diaria:"1.200.000", obs:""},
+    {name:"Paola Andrea Torres", sede:"Santa Barbara", cargo:"Asesora", cuota:"32.000.000", dias:"25", diaria:"1.280.000", obs:""},
+    {name:"Erika Hernandez", sede:"Santa Barbara", cargo:"Cosmetóloga", cuota:"8.000.000", dias:"25", diaria:"320.000", obs:""},
+  ];
+
+  function normalize(s){
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  }
+
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+
+  searchInput.addEventListener('input', ()=>{
+    const q = normalize(searchInput.value.trim());
+    searchResults.innerHTML = '';
+    if(q.length < 2) return;
+
+    const matches = quotaData.filter(e => normalize(e.name).includes(q));
+    if(matches.length === 0){
+      searchResults.innerHTML = '<div class="no-result">No encontramos ese nombre. Verifica la ortografía o pregunta a tu coordinadora.</div>';
+      return;
+    }
+    matches.forEach(e=>{
+      const el = document.createElement('div');
+      el.className = 'result-card';
+      el.innerHTML = `
+        <div class="rname">${e.name}</div>
+        <div class="rmeta">${e.cargo} · ${e.sede}</div>
+        <div class="rgrid">
+          <div><b>$${e.cuota}</b><span>Cuota del mes</span></div>
+          <div><b>${e.dias}</b><span>Días laborales</span></div>
+          <div><b>$${e.diaria}</b><span>Cuota diaria</span></div>
+          <div><b>Julio</b><span>Periodo</span></div>
+        </div>
+        ${e.obs ? `<div class="robs">📌 ${e.obs}</div>` : ''}
+      `;
+      searchResults.appendChild(el);
+    });
+  });
+</script>
+
+</body>
+</html>
